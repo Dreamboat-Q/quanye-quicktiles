@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">快捷磁贴</string>
+    <string name="tile_1_name">快捷磁贴 1</string>
+    <string name="tile_2_name">快捷磁贴 2</string>
+    <string name="tile_3_name">快捷磁贴 3</string>
+    <string name="tile_4_name">快捷磁贴 4</string>
+    <string name="tile_5_name">快捷磁贴 5</string>
+</resources>
