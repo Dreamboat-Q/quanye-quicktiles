@@ -7,33 +7,42 @@ import android.service.quicksettings.TileService;
 
 public final class Prefs {
     private static final String NAME = "quicktiles_settings";
+    private static final int SCHEMA_VERSION = 2;
     private static final String[] DEFAULT_PKGS = {
             "com.android.vending",
             "cn.logical.pet",
-            "",
-            "",
-            ""
+            "com.dreame.smartlife",
+            "com.xiaomi.hm.health",
+            "com.midea.ai.appliances",
+            "com.android.soundrecorder",
+            "com.quanye.quicktiles"
     };
     private static final String[] DEFAULT_LABELS = {
             "Google Play",
             "云宠智能",
-            "",
-            "",
-            ""
+            "DREAME",
+            "Zepp Life",
+            "美的美居",
+            "录音机",
+            "快捷磁贴"
     };
     private static final String[] DEFAULT_CMPS = {
             "com.android.vending/.AssetBrowserActivity",
             "cn.logical.pet/.ui.common.CPFlutterActivity",
-            "",
-            "",
-            ""
+            "com.dreame.smartlife/com.dreame.smartlife.ui.activity.SplashActivity",
+            "com.xiaomi.hm.health/com.xiaomi.hm.health.activity.StartUpActivity",
+            "com.midea.ai.appliances/com.midea.meiju.welcome.WelcomeActivityMeiJu",
+            "com.android.soundrecorder/com.android.soundrecorder.StartActivity",
+            "com.quanye.quicktiles/com.quanye.quicktiles.MainActivity"
     };
     private static final Class<?>[] TILE_CLASSES = {
             Tile1Service.class,
             Tile2Service.class,
             Tile3Service.class,
             Tile4Service.class,
-            Tile5Service.class
+            Tile5Service.class,
+            Tile6Service.class,
+            Tile7Service.class
     };
 
     private Prefs() {}
@@ -44,15 +53,23 @@ public final class Prefs {
 
     public static void ensureDefaults(Context c) {
         SharedPreferences p = sp(c);
-        if (p.getBoolean("initialized", false)) return;
+        int schema = p.getInt("schema_version", 0);
+        if (schema >= SCHEMA_VERSION && p.getBoolean("initialized", false)) return;
+        boolean wasInitialized = p.getBoolean("initialized", false);
         SharedPreferences.Editor e = p.edit();
-        for (int i = 0; i < 5; i++) {
+        int start = wasInitialized ? 2 : 0;
+        for (int i = start; i < DEFAULT_PKGS.length; i++) {
             int n = i + 1;
+            if (wasInitialized && i < 5) {
+                String oldPkg = p.getString("pkg_" + n, "");
+                if (oldPkg != null && !oldPkg.trim().isEmpty()) continue;
+            }
             e.putString("pkg_" + n, DEFAULT_PKGS[i]);
             e.putString("label_" + n, DEFAULT_LABELS[i]);
             e.putString("cmp_" + n, DEFAULT_CMPS[i]);
         }
         e.putBoolean("initialized", true);
+        e.putInt("schema_version", SCHEMA_VERSION);
         e.apply();
     }
 

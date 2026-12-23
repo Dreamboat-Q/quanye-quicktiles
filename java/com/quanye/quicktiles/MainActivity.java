@@ -70,7 +70,7 @@ public class MainActivity extends Activity {
         content.addView(title);
 
         TextView intro = new TextView(this);
-        intro.setText("把不常用但不想卸载的 App 放到控制中心。\n① 下拉控制中心 → 点编辑 → 把「快捷磁贴 1 / 2」拖到常用区。\n② 磁贴 1 已预填 Google Play，磁贴 2 已预填 云宠智能。\n③ 磁贴 3~5 点「从已安装应用里选」就能换别的 App（不用记包名）。\n不驻留后台、不发通知，只在点磁贴时启动对应 App。");
+        intro.setText("把不常用但不想卸载的 App 放到控制中心。\n① 下拉控制中心 → 点编辑 → 把「快捷磁贴 1~7」拖到常用区。\n② 磁贴 1~7 已预填 Google Play、云宠智能、DREAME、Zepp Life、美的美居、录音机，以及本应用设置入口。\n③ 想换别的 App，点「从已安装应用里选」就能换（不用记包名）。\n不驻留后台、不发通知，只在点磁贴时启动对应 App。");
         intro.setTextSize(14);
         intro.setTextColor(GREY_TEXT);
         intro.setLineSpacing(dp(3), 1f);
@@ -80,7 +80,7 @@ public class MainActivity extends Activity {
         introLp.bottomMargin = dp(16);
         content.addView(intro, introLp);
 
-        for (int slot = 1; slot <= 5; slot++) {
+        for (int slot = 1; slot <= 7; slot++) {
             content.addView(buildSlotCard(slot));
         }
 
@@ -105,7 +105,8 @@ public class MainActivity extends Activity {
         card.setLayoutParams(cardLp);
 
         TextView heading = new TextView(this);
-        String suffix = slot == 1 ? " · Google Play" : (slot == 2 ? " · 云宠智能" : " · 自定义");
+        String curLabel = Prefs.getLabel(this, slot);
+        String suffix = (curLabel == null || curLabel.trim().isEmpty()) ? " · 自定义" : " · " + curLabel.trim();
         heading.setText("磁贴 " + slot + suffix);
         heading.setTextSize(17);
         heading.setTextColor(Color.rgb(32, 33, 36));
@@ -238,7 +239,6 @@ public class MainActivity extends Activity {
             HashSet<String> seen = new HashSet<>();
             for (ResolveInfo ri : list) {
                 String pkg = ri.activityInfo.packageName;
-                if ("com.quanye.quicktiles".equals(pkg)) continue;
                 if (seen.contains(pkg)) continue;
                 seen.add(pkg);
                 CharSequence cs = ri.loadLabel(getPackageManager());

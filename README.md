@@ -4,15 +4,20 @@
 
 为 **小米澎湃 OS / HyperOS** 做了适配，也适用于原生 Android 13+ 的快捷设置磁贴机制。
 
-> 不驻留后台、没有常驻通知、没有网络权限；5 个独立磁贴只在被点击时启动对应 App。
+> 不驻留后台、没有常驻通知、没有网络权限；每个磁贴只在被点击时启动对应 App。
 
 ## 功能
 
-- **5 个独立磁贴**：默认槽 1 为 Google Play，槽 2 为云宠智能，槽 3～5 为自定义空位。
-- **从已安装应用里选**：App 内点击“从已安装应用里选”即可列出手机里可启动的应用，不需要记包名；也支持手动填写包名。
+- **7 个独立磁贴**：槽 1～7 默认预填 Google Play、云宠智能、DREAME、Zepp Life、美的美居、录音机、快捷磁贴（本应用设置入口）。
+- **从已安装应用里选**：App 内点击“从已安装应用里选”即可列出手机里可启动的应用，不需要记包名；也支持手动填写包名，并且可以选择「快捷磁贴」自身。
 - **自定义磁贴名称**：显示名称可以随便改，控制中心按该名称显示。
-- **自绘白色字形图标**：澎湃 OS 控制中心会把磁贴图标按 alpha 通道染成白色；项目使用透明底白色图形，Google Play 用播放三角、云宠智能用爪印，自定义槽用名称首字，避免彩色 App 图标被渲染成一块白方块。
-- **轻量**：Java 原生实现，无第三方依赖，APK 约 21 KB。
+- **自绘白色字形图标**：澎湃 OS 控制中心会把磁贴图标按 alpha 通道染成白色；项目使用透明底白色图形，Google Play 用播放三角、云宠智能用爪印，其余槽用名称首字，避免彩色 App 图标被渲染成一块白方块。
+- **轻量**：Java 原生实现，无第三方依赖，APK 约 25 KB。
+
+## 更新记录
+
+- **1.1.0**：扩展到 7 个磁贴；新增 DREAME、Zepp Life、美的美居、录音机、本应用入口默认配置；升级安装自动补齐槽 3～7，同时保留已有槽 1～2 配置；应用选择器允许选择自身。
+- **1.0.0**：5 个磁贴，默认 Google Play 与云宠智能。
 
 ## 为什么做这个
 
@@ -25,26 +30,27 @@
 1. 安装 APK：
 
    ```bash
-   adb install -r quicktiles-1.0.0.apk
+   adb install -r quicktiles-1.1.0.apk
    ```
 
 2. 打开「快捷磁贴」：
-   - 槽 1、2 已预填 Google Play 与云宠智能；槽 3～5 点 **＋ 从已安装应用里选** 或手动填包名。
+   - 槽 1～7 已预填常用入口；想换别的 App 点 **＋ 从已安装应用里选** 或手动填包名。
    - 点 **保存**，需要时点 **添加到控制中心**。
 
 3. 在控制中心里使用：
    - 下拉控制中心 → 编辑 → 把对应磁贴拖到常用区。
-   - 首次从磁贴启动第三方 App（例如云宠智能）时，小米会弹出“快捷磁贴想要打开 云宠智能，是否允许？”，选择 **始终允许** 即可。
-   - 空槽的磁贴被点击时会打开「快捷磁贴」设置页。
+   - 首次从磁贴启动第三方 App（例如 DREAME）时，小米会弹出“快捷磁贴想要打开 DREAME，是否允许？”，选择 **始终允许** 即可。
+   - 本应用入口磁贴被点击时会打开「快捷磁贴」设置页；即使桌面图标被系统“隐藏应用”隐藏，磁贴仍可正常打开。
 
 也可以直接用 ADB 添加磁贴：
 
 ```bash
-adb shell cmd statusbar add-tile com.quanye.quicktiles/.Tile1Service
-adb shell cmd statusbar add-tile com.quanye.quicktiles/.Tile2Service
+for i in 1 2 3 4 5 6 7; do
+  adb shell cmd statusbar add-tile com.quanye.quicktiles/.Tile${i}Service
+done
 ```
 
-> `add-tile` 会把磁贴插到列表最前面；想放到最后面或调整顺序，请在控制中心编辑页拖动。
+> `add-tile` 会把磁贴插到列表最前面；想放到最后面或调整顺序，请在控制中心编辑页拖动，或调整 `sysui_qs_tiles` 中对应项的顺序。
 
 ## 构建
 
@@ -67,7 +73,7 @@ pwsh .\build.ps1 -SdkRoot 'C:\Android\sdk'
 - `build/`：中间产物（不提交，已加入 `.gitignore`）
 - `quicktiles-<version>.apk`：签名后的 APK
 
-首次构建会在 `build/qt.keystore` 生成一个开发测试用签名密钥（口令 `android`），**不会提交到仓库**；正式发布请使用你自己的 keystore 替换签名步骤。
+首次构建会在 `build/qt.keystore` 生成一个开发测试用签名密钥（口令 `android`），**不会提交到仓库**；正式发布请使用你自己的 keystore 替换签名步骤。覆盖升级旧版本时必须沿用同一 keystore，否则只能卸载后重装。
 
 ## 权限与隐私
 
@@ -84,9 +90,9 @@ pwsh .\build.ps1 -SdkRoot 'C:\Android\sdk'
 ├── build.ps1
 ├── java/com/quanye/quicktiles/
 │   ├── BaseTileService.java   # 公共 TileService：图标、标签、点击启动
-│   ├── Prefs.java             # SharedPreferences 与默认槽配置
+│   ├── Prefs.java             # SharedPreferences 与默认槽配置/升级迁移
 │   ├── MainActivity.java      # 设置界面 + 应用选择器
-│   ├── Tile1Service.java ... Tile5Service.java
+│   ├── Tile1Service.java ... Tile7Service.java
 └── res/
     ├── drawable/
     └── values/

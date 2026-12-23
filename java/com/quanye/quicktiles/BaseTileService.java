@@ -155,7 +155,9 @@ public abstract class BaseTileService extends TileService {
             case 2: return getString(R.string.tile_2_name);
             case 3: return getString(R.string.tile_3_name);
             case 4: return getString(R.string.tile_4_name);
-            default: return getString(R.string.tile_5_name);
+            case 5: return getString(R.string.tile_5_name);
+            case 6: return getString(R.string.tile_6_name);
+            default: return getString(R.string.tile_7_name);
         }
     }
 }
