@@ -4,7 +4,15 @@
 
 为 **小米澎湃 OS / HyperOS** 做了适配，也适用于原生 Android 13+ 的快捷设置磁贴机制。
 
+> 2026-12-27 起 GitHub 为本项目唯一维护入口；本地工作副本与 APK 已清理。完整进度见 [PROGRESS.md](PROGRESS.md)。
+
 > 不驻留后台、没有常驻通知、没有网络权限；每个磁贴只在被点击时启动对应 App。
+
+## 下载 / 发布
+
+- GitHub Release：https://github.com/Dreamboat-Q/quanye-quicktiles/releases/tag/v1.1.0
+- 发布资产：`quicktiles-1.1.0.apk`（25,111 字节）
+- SHA-256：`95E595A62899EC0B09717CCA84DE4092D2325B92144DC6F14EFF810F5CBED046`
 
 ## 功能
 
